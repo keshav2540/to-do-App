@@ -1,26 +1,30 @@
 import Addtodo from "./components/Addtodo";
 import Appname from "./components/Appname";
 import ItemContainer from "./components/itemContainer";
+import Welcome from "./components/welcome"
 import "./App.css";
+import { useState } from "react";
 function App() {
-  const items=[{
-    name:'Buy-milk',
-    date:'4/10/23'
-  },{
-    name:'go to College',
-    date:'4/10/20'
-  },{
-    name:'go to sleep',
-    date:'4/10/20'
-  },{
-    name:'Take a bath',
-    date:'4/10/20'
-  }]
+  let intialvalues = [];
+  let [items, setitems] = useState(intialvalues);
+  const onbuttonaddclick = (nam, dat) => {
+    setitems([...items, { name: nam, date: dat }]);
+  };
+
+  const onbuttondeleteclick = (nam) => {
+    const newitems =items.filter(item=>item.name!=nam);
+    setitems(newitems);
+  };
+
   return (
     <center className="todocontainer">
-      <Appname/>
-       <Addtodo/>
-     <ItemContainer item={items}></ItemContainer>
+      <Appname />
+      <Addtodo onenewitem={onbuttonaddclick} />
+     {items.length ===0 &&<Welcome></Welcome>}
+      <ItemContainer
+        item={items}
+        onbuttondeleteclick={onbuttondeleteclick}
+      ></ItemContainer>
     </center>
   );
 }

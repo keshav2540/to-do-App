@@ -1,8 +1,11 @@
 import Showitem from "./Showitem";
-const ItemContainer=({item})=>{
+import Sty from './itemContainer.module.css';
+const ItemContainer=({item,onbuttondeleteclick})=>{
     return(<>
-      <div className="itemcontainer">
-        {item.map(it=><Showitem todoname={it.name} tododate={it.date}></Showitem>)}
+      <div className={Sty.itemcon}>
+        {
+        item.map(it=><Showitem key={item.name} todoname={it.name} tododate={it.date} onbuttondeleteclick={onbuttondeleteclick}></Showitem>)
+        }
        </div></>);
   };
 export default ItemContainer;
